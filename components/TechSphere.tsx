@@ -87,11 +87,11 @@ export default function TechSphere() {
                 0{idx + 1}
               </span>
             </div>
-            <div className="flex flex-wrap gap-2.5">
+            <div className="flex flex-wrap gap-3">
               {cat.items.map((tech) => (
                 <span
                   key={tech}
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-teal-400/20 bg-white/[0.04] font-mono text-xs text-teal-100 hover:border-teal-300/60 hover:bg-teal-500/15 transition-colors"
+                  className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-teal-400/20 bg-white/[0.04] font-mono text-xs text-teal-100 hover:border-teal-300/60 hover:bg-teal-500/15 transition-colors"
                 >
                   <ToolBrandIcon name={tech} className="w-4 h-4 shrink-0" />
                   <span>{tech}</span>

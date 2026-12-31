@@ -49,25 +49,25 @@ function Project3DStage({ project }: { project: ProjectData }) {
   return (
     <div
       style={{ perspective: "700px" }}
-      className="relative h-44 w-full rounded-2xl border border-teal-400/20 bg-[radial-gradient(circle_at_30%_20%,rgba(45,212,191,0.18),transparent_60%),radial-gradient(circle_at_80%_90%,rgba(139,92,246,0.18),transparent_60%)] bg-[#04121b] p-4 flex items-center justify-center overflow-hidden mb-5"
+      className="relative min-h-[176px] w-full rounded-2xl border border-teal-400/20 bg-[radial-gradient(circle_at_30%_20%,rgba(45,212,191,0.18),transparent_60%),radial-gradient(circle_at_80%_90%,rgba(139,92,246,0.18),transparent_60%)] bg-[#04121b] p-5 flex items-center justify-center overflow-hidden mb-5"
     >
-      <div className="grid grid-cols-2 gap-2.5 w-full max-w-xs">
+      <div className="grid grid-cols-2 gap-3.5 w-full max-w-sm">
         {stageNodes.slice(0, 4).map((node, i) => (
           <motion.div
             key={node}
-            animate={{ y: i % 2 === 0 ? [-3, 3, -3] : [3, -3, 3] }}
+            animate={{ y: i % 2 === 0 ? [-2, 2, -2] : [2, -2, 2] }}
             transition={{
               duration: 4 + i * 0.4,
               repeat: Infinity,
               ease: "easeInOut",
             }}
-            style={{ transform: "rotateX(14deg)" }}
-            className="rounded-xl border border-teal-400/35 bg-[#08222e]/90 px-3 py-2.5 text-center shadow-[0_6px_0_rgba(15,118,110,0.65)]"
+            style={{ transform: "rotateX(10deg)" }}
+            className="rounded-xl border border-teal-400/35 bg-[#08222e]/90 px-3.5 py-3 text-center shadow-[0_5px_0_rgba(15,118,110,0.55)]"
           >
-            <span className="block font-mono text-[10px] text-teal-300">
+            <span className="block font-mono text-[10px] text-teal-300 mb-0.5">
               0{i + 1}
             </span>
-            <span className="block text-xs font-semibold text-white truncate">
+            <span className="block text-xs font-semibold text-white leading-snug">
               {node}
             </span>
           </motion.div>

@@ -83,7 +83,7 @@ export default function Experience() {
             {EXPERIENCE.description}
           </p>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2.5 sm:gap-3">
             {EXPERIENCE.contributions.map((item, idx) => (
               <motion.span
                 key={item}
@@ -91,7 +91,7 @@ export default function Experience() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.3, delay: idx * 0.02 }}
                 viewport={{ once: true }}
-                className="px-3 py-1.5 text-xs font-mono text-teal-100 bg-white/[0.04] border border-teal-400/20 rounded-xl hover:border-teal-300/60 hover:bg-teal-500/15 transition-colors"
+                className="px-3.5 py-2 text-xs font-mono text-teal-100 bg-white/[0.04] border border-teal-400/20 rounded-xl hover:border-teal-300/60 hover:bg-teal-500/15 transition-colors"
               >
                 {item}
               </motion.span>

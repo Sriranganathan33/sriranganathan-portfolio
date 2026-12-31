@@ -3,12 +3,20 @@
 :root {
   --background: #03111a;
   --foreground: #f4fbfb;
+  --surface: rgba(6, 24, 34, 0.88);
+  --surface-alt: rgba(4, 16, 24, 0.94);
+  --surface-chip: rgba(255, 255, 255, 0.05);
+  --border-subtle: rgba(45, 212, 191, 0.22);
   color-scheme: dark;
 }
 
 :root[data-theme="light"] {
-  --background: #effcfa;
-  --foreground: #0b1230;
+  --background: #f4f8fb;
+  --foreground: #0f172a;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --surface-chip: #f1f5f9;
+  --border-subtle: rgba(15, 23, 42, 0.12);
   color-scheme: light;
 }
 
@@ -21,18 +29,102 @@ body {
   color: var(--foreground);
   font-family: var(--font-inter), system-ui, sans-serif;
   overflow-x: hidden;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-:root[data-theme="light"] .text-white {
-  color: #0b1230 !important;
+/* Light Mode Comprehensive Theme Overrides */
+:root[data-theme="light"] canvas.opacity-25 {
+  opacity: 0.08 !important;
 }
 
+:root[data-theme="light"] header nav {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.1) !important;
+}
+
+:root[data-theme="light"] footer {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+/* Card & Surface Backgrounds in Light Mode */
+:root[data-theme="light"] [class*="bg-[#061822"],
+:root[data-theme="light"] [class*="bg-[#041018"],
+:root[data-theme="light"] [class*="bg-[#071c26"],
+:root[data-theme="light"] [class*="bg-[#071828"],
+:root[data-theme="light"] [class*="bg-[#031017"],
+:root[data-theme="light"] [class*="bg-[#04121b"],
+:root[data-theme="light"] [class*="bg-[#08222e"],
+:root[data-theme="light"] [class*="bg-[#06141d"],
+:root[data-theme="light"] [class*="bg-[#061c28"],
+:root[data-theme="light"] [class*="bg-[#051018"],
+:root[data-theme="light"] [class*="bg-[#0a0a0a"],
+:root[data-theme="light"] [class*="bg-[#121212"] {
+  background: #ffffff !important;
+  background-image: none !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 12px 32px -16px rgba(15, 23, 42, 0.12) !important;
+}
+
+:root[data-theme="light"] [class*="bg-white/5"],
+:root[data-theme="light"] [class*="bg-white/[0.03]"],
+:root[data-theme="light"] [class*="bg-white/[0.04]"] {
+  background: #f1f5f9 !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+:root[data-theme="light"] [class*="border-white/10"],
+:root[data-theme="light"] [class*="border-white/15"],
+:root[data-theme="light"] [class*="border-white/20"],
+:root[data-theme="light"] [class*="border-teal-400/20"],
+:root[data-theme="light"] [class*="border-teal-400/25"],
+:root[data-theme="light"] [class*="border-teal-400/35"],
+:root[data-theme="light"] [class*="border-blue-400/25"] {
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+/* Text Colors in Light Mode */
+:root[data-theme="light"] .text-white,
+:root[data-theme="light"] .text-teal-100,
+:root[data-theme="light"] .text-teal-200,
+:root[data-theme="light"] .text-cyan-200 {
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .text-slate-200,
 :root[data-theme="light"] .text-slate-300,
-:root[data-theme="light"] .text-slate-400,
-:root[data-theme="light"] .text-gray-300,
-:root[data-theme="light"] .text-gray-400 {
+:root[data-theme="light"] .text-gray-200,
+:root[data-theme="light"] .text-gray-300 {
   color: #334155 !important;
+}
+
+:root[data-theme="light"] .text-slate-400,
+:root[data-theme="light"] .text-gray-400,
+:root[data-theme="light"] .text-gray-500 {
+  color: #475569 !important;
+}
+
+:root[data-theme="light"] .text-teal-300,
+:root[data-theme="light"] .text-teal-400,
+:root[data-theme="light"] .text-cyan-300,
+:root[data-theme="light"] .text-cyan-400 {
+  color: #0e7490 !important;
+}
+
+/* Preserve white text on gradient primary buttons in Light Mode */
+:root[data-theme="light"] [class*="from-cyan-500"],
+:root[data-theme="light"] [class*="from-teal-500"] {
+  color: #ffffff !important;
+}
+:root[data-theme="light"] [class*="from-cyan-500"] *,
+:root[data-theme="light"] [class*="from-teal-500"] * {
+  color: #ffffff !important;
+}
+
+/* Hero Gradient Heading in Light Mode */
+:root[data-theme="light"] h1.bg-clip-text {
+  background-image: linear-gradient(90deg, #0f172a, #0e7490, #2563eb) !important;
 }
 
 /* Custom Scrollbar */
@@ -40,7 +132,7 @@ body {
   width: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #03111a;
+  background: var(--background);
 }
 ::-webkit-scrollbar-thumb {
   background: #134e4a;
