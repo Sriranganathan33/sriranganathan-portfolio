@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { SKILL_CATEGORIES, TOOLKIT_GROUPS } from "@/data/portfolio";
+import { ToolBrandIcon } from "./ToolIcons";
 
 export default function TechSphere() {
   const [activeCategory, setActiveCategory] = useState("All");
@@ -61,7 +62,7 @@ export default function TechSphere() {
         ))}
       </div>
 
-      {/* 3D Perspective Animated Skill Cards (Zero Congestion on Mobile) */}
+      {/* 3D Perspective Animated Skill Cards with Original Icons */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-20">
         {visibleCategories.map((cat, idx) => (
           <motion.div
@@ -86,13 +87,14 @@ export default function TechSphere() {
                 0{idx + 1}
               </span>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2.5">
               {cat.items.map((tech) => (
                 <span
                   key={tech}
-                  className="px-3.5 py-1.5 rounded-xl border border-teal-400/20 bg-white/[0.04] font-mono text-xs text-teal-100 hover:border-teal-300/60 hover:bg-teal-500/15 transition-colors"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-teal-400/20 bg-white/[0.04] font-mono text-xs text-teal-100 hover:border-teal-300/60 hover:bg-teal-500/15 transition-colors"
                 >
-                  {tech}
+                  <ToolBrandIcon name={tech} className="w-4 h-4 shrink-0" />
+                  <span>{tech}</span>
                 </span>
               ))}
             </div>
@@ -100,7 +102,7 @@ export default function TechSphere() {
         ))}
       </div>
 
-      {/* Developer Toolkit */}
+      {/* Developer Toolkit with Original Brand Icons */}
       <h3 className="text-2xl md:text-4xl font-bold tracking-tight text-white mb-6">
         Tools That Power My Workflow.
       </h3>
@@ -116,13 +118,19 @@ export default function TechSphere() {
             style={{ transformPerspective: 900 }}
             className="rounded-2xl border border-white/10 bg-[#061822]/80 p-5 hover:border-teal-400/40 transition-colors"
           >
-            <p className="font-mono text-[11px] uppercase tracking-widest text-teal-400 mb-3">
+            <p className="font-mono text-[11px] uppercase tracking-widest text-teal-400 mb-4">
               {group.category}
             </p>
-            <ul className="space-y-2">
+            <ul className="space-y-3">
               {group.tools.map((tool) => (
-                <li key={tool} className="text-sm font-semibold text-white">
-                  {tool}
+                <li
+                  key={tool}
+                  className="flex items-center gap-3 text-sm font-semibold text-white"
+                >
+                  <span className="w-8 h-8 rounded-lg border border-white/10 bg-white/[0.04] flex items-center justify-center shrink-0">
+                    <ToolBrandIcon name={tool} className="w-4 h-4" />
+                  </span>
+                  <span>{tool}</span>
                 </li>
               ))}
             </ul>
