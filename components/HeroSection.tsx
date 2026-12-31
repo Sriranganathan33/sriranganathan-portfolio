@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUpRight, Download, MapPin, Terminal } from "lucide-react";
+import { motion } from "framer-motion";
 import { FormEvent, useState } from "react";
 import { PROFILE } from "@/data/portfolio";
 import HoloCoreCanvas from "./HoloCoreCanvas";
@@ -42,11 +43,16 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative z-10 min-h-[92vh] flex items-center pt-24 pb-16 px-4 md:px-10 max-w-7xl mx-auto"
+      className="relative z-10 min-h-[92vh] flex items-center pt-28 pb-16 px-4 md:px-10 max-w-7xl mx-auto"
     >
       <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         {/* Left: Brand, Tagline, CTAs & Command Bar */}
-        <div className="lg:col-span-7">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:col-span-7"
+        >
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-teal-400/30 bg-teal-500/10 text-teal-300 text-xs font-mono tracking-wider uppercase mb-6">
             <MapPin className="w-3.5 h-3.5" />
             <span>
@@ -72,7 +78,7 @@ export default function HeroSection() {
           <div className="flex flex-wrap gap-3 mt-8">
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold text-sm shadow-lg shadow-cyan-500/20 hover:scale-[1.02] transition-transform"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold text-sm shadow-lg shadow-cyan-500/25 hover:scale-[1.03] transition-transform"
             >
               <span>Explore My Work</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -109,17 +115,19 @@ export default function HeroSection() {
               />
             </div>
           </form>
-        </div>
+        </motion.div>
 
-        {/* Right: Interactive 3D GLSL Holographic Core */}
-        <div className="lg:col-span-5 flex flex-col items-center">
-          <div className="w-full rounded-3xl border border-teal-400/20 bg-[#041018]/60 backdrop-blur-md p-3 shadow-[0_0_60px_-20px_rgba(45,212,191,0.35)]">
+        {/* Right: Floating 3D GLSL Holographic Core (no boxy frame or caption) */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.85, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:col-span-5 flex items-center justify-center"
+        >
+          <div className="w-full">
             <HoloCoreCanvas />
-            <p className="text-center font-mono text-[11px] tracking-widest text-teal-300/80 uppercase pb-2">
-              Drag to Spin &bull; Tap to Pulse 3D Core
-            </p>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
